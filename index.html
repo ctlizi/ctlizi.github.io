@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>博客 · 主页</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="avatar"><img src="assets/avatar.png" alt="头像" /></div>
+    <div class="user-name"></div>
+    <div class="user-sig"></div>
+    <div class="widgets">
+      <div class="widget-item"><span class="label">时间</span><span class="value" id="clock-display">--</span></div>
+      <div class="widget-item"><span class="label">天气</span><span class="value" id="weather-display">加载中...</span></div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <h1 class="page-title">全部文章</h1>
+    <div class="article-list"></div>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

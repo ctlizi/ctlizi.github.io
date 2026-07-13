@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>阅读文章</title>
+  <link rel="stylesheet" href="css/style.css" />
+  
+  <!-- highlight.js 亮色主题 (github) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" />
+  <!-- markdown-it -->
+  <script src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js"></script>
+  <!-- highlight.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+  <!-- KaTeX 核心 + 自动渲染（cdnjs） -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+</head>
+<body>
+
+  <!-- 侧边栏 -->
+  <aside class="sidebar">
+    <div class="avatar"><img src="assets/avatar.png" alt="头像" /></div>
+    <div class="user-name"></div>
+    <div class="user-sig"></div>
+    <div class="widgets">
+      <div class="widget-item"><span class="label">时间</span><span class="value" id="clock-display">--</span></div>
+      <div class="widget-item"><span class="label">天气</span><span class="value" id="weather-display">加载中...</span></div>
+    </div>
+  </aside>
+
+  <!-- 主内容 -->
+  <main class="main-content">
+    <a href="index.html" class="back-home">← 返回主页</a>
+    <div class="article-header">
+      <h1></h1>
+      <div class="sub-info"></div>
+    </div>
+    <div class="article-body"></div>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/article.js"></script>
+</body>
+</html>
