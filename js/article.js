@@ -4,10 +4,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (config.background) {
     document.body.style.setProperty('--bg-image', `url(../${config.background})`);
   }
+  
+  // 2. 时钟
   UTILS.initClock('#clock-display');
-  UTILS.initWeather('#weather-display', 'Foshan');
 
-  // 2. 获取文章 ID
+  // 3. 获取文章 ID
   const params = new URLSearchParams(window.location.search);
   const id = parseInt(params.get('id'));
   if (!id) {
@@ -31,7 +32,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const md = window.markdownit({
       html: true,
       linkify: true,
-      typographer: false,  // 关闭智能排版，避免 $ 被转义
+      typographer: false,
       highlight: function (str, lang) {
         if (hljs && lang && hljs.getLanguage(lang)) {
           try {
@@ -76,7 +77,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         console.error('KaTeX auto-render 加载失败，请检查网络或 CDN 链接。');
       }
     };
-    // 延迟启动重试
     setTimeout(renderMath, 100);
 
   } catch (err) {

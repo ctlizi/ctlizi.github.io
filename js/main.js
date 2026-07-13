@@ -1,16 +1,12 @@
 document.addEventListener('DOMContentLoaded', async () => {
-  // 1. 加载配置（含背景）
   const config = await UTILS.renderSidebar('data/config.json');
-  // 设置背景图（通过 CSS 变量）
   if (config.background) {
     document.body.style.setProperty('--bg-image', `url(../${config.background})`);
   }
-
-  // 2. 时钟 & 天气
+  // 精美时钟
   UTILS.initClock('#clock-display');
-  UTILS.initWeather('#weather-display', 'Foshan');
 
-  // 3. 文章列表
+  // 文章列表
   const articles = await UTILS.loadJSON('data/index.json');
   const listEl = document.querySelector('.article-list');
   listEl.innerHTML = '';
