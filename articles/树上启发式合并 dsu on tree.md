@@ -2,8 +2,11 @@
 
 本人最喜爱的算法之一。
 
+<<<<<<< HEAD
 广告位：[我的博客](https://ctlizi.github.io/article.html?id=4)
 
+=======
+>>>>>>> 57782b0a19f6677183130318ae0356109ee6f9b5
 ## 启发式算法
 
 所谓启发式，就是按照人的直觉去安排代码的执行顺序。
@@ -77,7 +80,11 @@ void dsu(int u, bool keep) {
 
 ### [蓝桥杯 2023 省 A\] 颜色平衡树
 
+<<<<<<< HEAD
 洛谷：https://www.luogu.com.cn/problem/P9233
+=======
+洛谷：https://www.luogu.com.cn/problem/P9233。
+>>>>>>> 57782b0a19f6677183130318ae0356109ee6f9b5
 
 考虑维护如下信息：
 
@@ -165,7 +172,11 @@ int main() {
 
 ### [USACO17JAN] Promotion Counting P
 
+<<<<<<< HEAD
 洛谷：https://www.luogu.com.cn/problem/P3605
+=======
+洛谷：https://www.luogu.com.cn/problem/P3605。
+>>>>>>> 57782b0a19f6677183130318ae0356109ee6f9b5
 
 考虑维护当前子树下每个节点的点权的排名 $i$ 的出现的次数，记作 $bit[i]$。
 
@@ -251,7 +262,11 @@ int main() {
 
 ### [湖南集训] 更为厉害
 
+<<<<<<< HEAD
 洛谷：https://www.luogu.com.cn/problem/P3899
+=======
+洛谷：https://www.luogu.com.cn/problem/P3899。
+>>>>>>> 57782b0a19f6677183130318ae0356109ee6f9b5
 
 考虑离线处理，用邻接表储存节点上的任务。
 
@@ -356,9 +371,15 @@ int main() {
 
 ### [APIO2012] 派遣
 
+<<<<<<< HEAD
 洛谷：https://www.luogu.com.cn/problem/P1552
 
 ybcoj：https://oj.ybccode.com/question/detail/Y11338
+=======
+洛谷：https://www.luogu.com.cn/problem/P1552。
+
+ybcoj：https://oj.ybccode.com/question/detail/Y11338。
+>>>>>>> 57782b0a19f6677183130318ae0356109ee6f9b5
 
 考虑以结点 $u$ 为管理者，则选择的忍者要在子树 $u$ 下。
 
@@ -476,9 +497,15 @@ int main() {
 
 ### [NOIP 2016 提高组] 天天爱跑步
 
+<<<<<<< HEAD
 洛谷：https://www.luogu.com.cn/problem/P1600
 
 ybcoj：https://oj.ybccode.com/question/detail/Y12024
+=======
+洛谷：https://www.luogu.com.cn/problem/P1600。
+
+ybcoj：https://oj.ybccode.com/question/detail/Y12024。
+>>>>>>> 57782b0a19f6677183130318ae0356109ee6f9b5
 
 对于其中的一个玩家，其走过的路径为 $x_1->x_2->...->x_p->lca->y_q->...->y_2->y_1$。
 
@@ -500,7 +527,11 @@ ybcoj：https://oj.ybccode.com/question/detail/Y12024
 
 我们再一看：其实不必考虑把差分后的树还原，把单点信息的收集转变为子树信息的收集，因此，我们可以考虑树上启发式合并，这样只需要在全局中开一个 $up$ 和 $down$ 存放当前子树的信息就够了。
 
+<<<<<<< HEAD
 一个细节：$down$ 数组下标可能为负数，为此，我们需要加上一个足够大的偏移值使其下标非负。
+=======
+一个细节：$down$ 数组下标可能为负数，为此，我们需要加上一个足够大的偏移值使其下面非负。
+>>>>>>> 57782b0a19f6677183130318ae0356109ee6f9b5
 
 时间复杂度：$O(n \times logn)$，树剖lca，常数较小，洛谷最优解第二页。
 
@@ -596,4 +627,8 @@ int main() {
 	} dsu(1, 1); for (int i = 1; i <= n; i++) write(ans[i], ' ');
 	return 0;
 }
+<<<<<<< HEAD
 ```
+=======
+```
+>>>>>>> 57782b0a19f6677183130318ae0356109ee6f9b5
