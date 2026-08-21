@@ -1,4 +1,4 @@
-// 公共工具：加载 JSON、时钟
+// 公共工具：加载 JSON、主题切换
 const UTILS = (() => {
   // 加载 JSON
   const loadJSON = async (path) => {
@@ -7,58 +7,71 @@ const UTILS = (() => {
     return res.json();
   };
 
-  // 精美时间显示（含日期、星期、时分秒）
-  const initClock = (selector) => {
-    const el = document.querySelector(selector);
-    if (!el) return;
-    
-    const update = () => {
-      const now = new Date();
-      
-      // 日期
-      const year = now.getFullYear();
-      const month = String(now.getMonth() + 1).padStart(2, '0');
-      const day = String(now.getDate()).padStart(2, '0');
-      const dateStr = `${year}年${month}月${day}日`;
-      
-      // 星期
-      const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
-      const weekday = weekdays[now.getDay()];
-      
-      // 时间（24小时制）
-      const hours = String(now.getHours()).padStart(2, '0');
-      const minutes = String(now.getMinutes()).padStart(2, '0');
-      const seconds = String(now.getSeconds()).padStart(2, '0');
-      const timeStr = `${hours}:${minutes}:${seconds}`;
-      
-      // 上下午
-      const ampm = now.getHours() >= 12 ? '下午' : '上午';
-      
-      el.innerHTML = `
-        <div class="clock-date">${dateStr}</div>
-        <div class="clock-time">
-          <span class="clock-hours">${hours}</span>
-          <span class="clock-colon">:</span>
-          <span class="clock-minutes">${minutes}</span>
-          <span class="clock-colon">:</span>
-          <span class="clock-seconds">${seconds}</span>
-          <span class="clock-ampm">${ampm}</span>
-        </div>
-        <div class="clock-weekday">${weekday}</div>
-      `;
-    };
-    update();
-    setInterval(update, 1000);
+  // ---- 主题切换 ----
+  const THEME_KEY = 'blog-theme';
+  const HLJS_LIGHT = 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css';
+  const HLJS_DARK = 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css';
+
+  const getStoredTheme = () => localStorage.getItem(THEME_KEY) || 'light';
+
+  // 应用主题：设置 data-theme，切换 highlight.js 高亮主题，更新按钮文案
+  const applyTheme = (theme) => {
+    document.documentElement.setAttribute('data-theme', theme);
+
+    // 切换 highlight.js 主题（阅读页）
+    const hl = document.getElementById('hljs-theme');
+    if (hl) {
+      hl.href = theme === 'dark' ? HLJS_DARK : HLJS_LIGHT;
+    }
+
+    // 更新切换按钮文案
+    document.querySelectorAll('.theme-toggle').forEach((btn) => {
+      btn.textContent = theme === 'dark' ? '切换到浅色主题' : '切换到深色主题';
+    });
+
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch (e) { /* 忽略存储限制 */ }
   };
 
-  // 渲染侧边栏信息
+  const toggleTheme = () => {
+    const cur = document.documentElement.getAttribute('data-theme') || 'light';
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  };
+
+  // 初始化主题（优先读取存储，其次跟随系统偏好）
+  const initTheme = () => {
+    let theme = getStoredTheme();
+    if (!localStorage.getItem(THEME_KEY)) {
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      theme = prefersDark ? 'dark' : 'light';
+    }
+    applyTheme(theme);
+  };
+
+  // 渲染侧边栏信息 + 页面右上角主题切换按钮
   const renderSidebar = async (configPath) => {
     const config = await loadJSON(configPath);
     document.querySelector('.avatar img').src = config.avatar;
     document.querySelector('.user-name').textContent = config.name;
     document.querySelector('.user-sig').textContent = config.signature;
+
+    // 主题切换按钮（固定在页面右上角）
+    let btn = document.querySelector('.theme-toggle');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.className = 'theme-toggle';
+      btn.type = 'button';
+      btn.setAttribute('aria-label', '切换亮暗主题');
+      btn.addEventListener('click', toggleTheme);
+      document.body.appendChild(btn);
+    }
+    // 按当前主题填充文案（initTheme 时按钮尚不存在，故在此补写）
+    const cur = document.documentElement.getAttribute('data-theme') || 'light';
+    btn.textContent = cur === 'dark' ? '切换到浅色主题' : '切换到深色主题';
+
     return config;
   };
 
-  return { loadJSON, initClock, renderSidebar };
+  return { loadJSON, renderSidebar, applyTheme, toggleTheme, initTheme };
 })();

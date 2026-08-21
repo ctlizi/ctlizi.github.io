@@ -1,29 +1,42 @@
-[ {
+[
+  {
+    "id": 5,
+    "title": "P17176 「MSOI R1」莫追",
+    "category": "题解",
+    "excerpt": "P17176 「MSOI R1」莫追 题目解析",
+    "filename": "P17176 「MSOI R1」莫追.md",
+    "tags": ["动态规划"]
+  },
+  {
     "id": 4,
     "title": "树上启发式合并 dsu on tree",
     "category": "算法",
     "excerpt": "树上启发式合并 dsu on tree 算法讲解",
-    "filename": "树上启发式合并 dsu on tree.md"
+    "filename": "树上启发式合并 dsu on tree.md",
+    "tags": ["树上启发式合并", "启发式合并", "树论"]
   },
   {
     "id": 3,
     "title": "题解：[NOIP 2016 提高组] 天天爱跑步",
     "category": "题解",
     "excerpt": "[NOIP 2016 提高组] 天天爱跑步 题目解析",
-    "filename": "[NOIP 2016 提高组] 天天爱跑步.md"
+    "filename": "[NOIP 2016 提高组] 天天爱跑步.md",
+    "tags": ["NOIP", "树上差分", "树上启发式合并"]
   },
   {
     "id": 2,
     "title": "题解：[APIO2012] 派遣",
     "category": "题解",
     "excerpt": "[APIO2012] 派遣 题目解析",
-    "filename": "[APIO2012] 派遣.md"
+    "filename": "[APIO2012] 派遣.md",
+    "tags": ["APIO", "贪心", "树上启发式合并", "树状数组", "二分"]
   },
   {
     "id": 1,
     "title": "题解：abc466_e Range Flip",
     "category": "题解",
     "excerpt": "Atcoder abc466_e Range Flip 题目解析",
-    "filename": "abc466_e Range Flip.md"
+    "filename": "abc466_e Range Flip.md",
+    "tags": ["Atcoder", "动态规划"]
   }
 ]

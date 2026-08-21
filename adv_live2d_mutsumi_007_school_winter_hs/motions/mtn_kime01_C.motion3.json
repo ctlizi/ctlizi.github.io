@@ -1,0 +1,1160 @@
+{
+  "Version": 3,
+  "Meta": {
+    "Duration": 2.767,
+    "Fps": 30.0,
+    "Loop": true,
+    "AreBeziersRestricted": true,
+    "FadeInTime": 1.0,
+    "FadeOutTime": 1.0,
+    "CurveCount": 69,
+    "TotalSegmentCount": 105,
+    "TotalPointCount": 242,
+    "UserDataCount": 0,
+    "TotalUserDataSize": 0
+  },
+  "Curves": [
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngleX",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -1,
+        1,
+        0.267,
+        -1,
+        0.533,
+        0.414,
+        0.8,
+        0.6,
+        1,
+        1.122,
+        0.824,
+        1.445,
+        0.8,
+        1.767,
+        0.8,
+        0,
+        2.767,
+        0.8
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngleY",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -3,
+        1,
+        0.3,
+        -3,
+        0.6,
+        3.067,
+        0.9,
+        3.3,
+        1,
+        1.222,
+        3.55,
+        1.545,
+        3.5,
+        1.867,
+        3.5,
+        1,
+        1.989,
+        3.5,
+        2.111,
+        3.53,
+        2.233,
+        3.42,
+        1,
+        2.4,
+        3.27,
+        2.566,
+        2.4,
+        2.733,
+        2.4,
+        0,
+        2.767,
+        2.4
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamAngleZ",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -0.54,
+        1,
+        0.289,
+        -0.54,
+        0.578,
+        1.25,
+        0.867,
+        1.46,
+        1,
+        1.189,
+        1.694,
+        1.511,
+        1.66,
+        1.833,
+        1.66,
+        1,
+        1.966,
+        1.66,
+        2.1,
+        1.649,
+        2.233,
+        1.54,
+        1,
+        2.411,
+        1.395,
+        2.589,
+        1.24,
+        2.767,
+        1.24
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "Param10",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        1,
+        0,
+        2.767,
+        1
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "Param11",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        1,
+        0,
+        2.767,
+        1
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamEyeLOpen",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        1,
+        0,
+        2.767,
+        1
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamEyeLSmile",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamEyeROpen",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        1,
+        0,
+        2.767,
+        1
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamEyeRSmile",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamEyeBallX",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamEyeBallY",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamMask",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamBreath",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamBodyPositionX",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0.38,
+        1,
+        0.144,
+        0.38,
+        0.289,
+        0.699,
+        0.433,
+        0.72,
+        1,
+        0.755,
+        0.767,
+        1.078,
+        0.77,
+        1.4,
+        0.77,
+        0,
+        2.767,
+        0.77
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamBodyAngleX",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -2.4,
+        1,
+        0.156,
+        -2.4,
+        0.311,
+        -1.606,
+        0.467,
+        -1.56,
+        1,
+        0.789,
+        -1.464,
+        1.111,
+        -1.46,
+        1.433,
+        -1.46,
+        0,
+        2.767,
+        -1.46
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamBodyAngleY",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        1.5,
+        1,
+        0.156,
+        1.5,
+        0.311,
+        2.077,
+        0.467,
+        2.1,
+        1,
+        0.789,
+        2.148,
+        1.111,
+        2.15,
+        1.433,
+        2.15,
+        1,
+        1.7,
+        2.15,
+        1.966,
+        2.144,
+        2.233,
+        2.07,
+        1,
+        2.4,
+        2.024,
+        2.566,
+        1.89,
+        2.733,
+        1.89,
+        0,
+        2.767,
+        1.89
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamBodyAngleZ",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamBodyAngleY2",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0.62,
+        1,
+        0.167,
+        0.62,
+        0.333,
+        -0.129,
+        0.5,
+        -0.18,
+        1,
+        0.822,
+        -0.278,
+        1.145,
+        -0.28,
+        1.467,
+        -0.28,
+        0,
+        2.767,
+        -0.16
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamBodyAngleupdown",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0.56,
+        1,
+        0.178,
+        0.56,
+        0.355,
+        0.952,
+        0.533,
+        0.98,
+        1,
+        0.855,
+        1.03,
+        1.178,
+        1.03,
+        1.5,
+        1.03,
+        0,
+        2.733,
+        0.67,
+        0,
+        2.767,
+        0.67
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamShoulderR",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0.1,
+        1,
+        0.178,
+        0.1,
+        0.355,
+        0.175,
+        0.533,
+        0.2,
+        1,
+        0.855,
+        0.245,
+        1.178,
+        0.25,
+        1.5,
+        0.25,
+        0,
+        2.7,
+        0.208,
+        0,
+        2.767,
+        0.208
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamShoulderL",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0.1,
+        1,
+        0.178,
+        0.1,
+        0.355,
+        0.175,
+        0.533,
+        0.2,
+        1,
+        0.855,
+        0.245,
+        1.178,
+        0.25,
+        1.5,
+        0.25,
+        0,
+        2.733,
+        0.206,
+        0,
+        2.767,
+        0.206
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamBodyAngleX_R_arm_Add",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "ParamBodyAngleX_L_arm_Add",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmL_layer3",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmL_layer",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmL_layer2",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmL01",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -3.4,
+        1,
+        0.156,
+        -3.4,
+        0.311,
+        -3.915,
+        0.467,
+        -4,
+        1,
+        0.8,
+        -4.182,
+        1.134,
+        -4.2,
+        1.467,
+        -4.2,
+        0,
+        2.767,
+        -4.2
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmL01_contraction",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -0.16,
+        0,
+        2.767,
+        -0.16
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmL02",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -34.52,
+        1,
+        0.167,
+        -34.52,
+        0.333,
+        -33.223,
+        0.5,
+        -33.08,
+        1,
+        0.833,
+        -32.795,
+        1.167,
+        -32.78,
+        1.5,
+        -32.78,
+        0,
+        2.767,
+        -32.78
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmL05",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -0.44,
+        0,
+        2.767,
+        -0.44
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmL02_contraction",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmL03",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -17.7,
+        0,
+        2.767,
+        -17.7
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmL04",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -10,
+        0,
+        2.767,
+        -10
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmL04_2",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        1,
+        0,
+        2.767,
+        1
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmL06",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmL08",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmL_avoidance",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "parambodyL_avoidance",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "hand_l_01",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -1,
+        0,
+        2.767,
+        -1
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "hand_l_02",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -1,
+        0,
+        2.767,
+        -1
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "hand_l_03",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -1,
+        0,
+        2.767,
+        -1
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "hand_l_04",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -1,
+        0,
+        2.767,
+        -1
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "hand_l_05",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -1,
+        0,
+        2.767,
+        -1
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "hand_l_06",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "hand_L_09",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -1,
+        0,
+        2.767,
+        -1
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "hand_L_10",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -1,
+        0,
+        2.767,
+        -1
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmR_layer3",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmR_layer",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmR_layer2",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmR01",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -1.72,
+        1,
+        0.156,
+        -1.72,
+        0.311,
+        -2.593,
+        0.467,
+        -2.68,
+        1,
+        0.8,
+        -2.867,
+        1.134,
+        -2.88,
+        1.467,
+        -2.88,
+        0,
+        2.767,
+        -2.88
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmR01_contraction",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmR02",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -37.04,
+        1,
+        0.167,
+        -37.04,
+        0.333,
+        -34.712,
+        0.5,
+        -34.52,
+        1,
+        0.833,
+        -34.136,
+        1.167,
+        -34.12,
+        1.5,
+        -34.12,
+        0,
+        2.767,
+        -34.12
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmR02_contraction",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmR05",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -0.44,
+        0,
+        2.767,
+        -0.44
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmR03",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -18.48,
+        0,
+        2.767,
+        -18.48
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmR04",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -10,
+        0,
+        2.767,
+        -10
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmR04_2",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        1,
+        0,
+        2.767,
+        1
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmR06",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmR07",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "paramArmR_avoidance",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "parambodyR__avoidance",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "hand_R_01",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -1,
+        0,
+        2.767,
+        -1
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "hand_R_02",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -1,
+        0,
+        2.767,
+        -1
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "hand_R_03",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -1,
+        0,
+        2.767,
+        -1
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "hand_R_04",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -1,
+        0,
+        2.767,
+        -1
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "hand_R_05",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -1,
+        0,
+        2.767,
+        -1
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "hand_R_06",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        0,
+        0,
+        2.767,
+        0
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "hand_R_07",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -1,
+        0,
+        2.767,
+        -1
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Id": "hand_R_08",
+      "FadeInTime": -1.0,
+      "FadeOutTime": -1.0,
+      "Segments": [
+        0,
+        -1,
+        0,
+        2.767,
+        -1
+      ]
+    }
+  ],
+  "UserData": []
+}

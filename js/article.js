@@ -1,12 +1,9 @@
 document.addEventListener('DOMContentLoaded', async () => {
-  // 1. 侧边栏 & 背景
+  // 1. 初始化主题（同时切换 highlight.js 高亮主题）
+  UTILS.initTheme();
+
+  // 2. 侧边栏
   const config = await UTILS.renderSidebar('data/config.json');
-  if (config.background) {
-    document.body.style.setProperty('--bg-image', `url(../${config.background})`);
-  }
-  
-  // 2. 时钟
-  UTILS.initClock('#clock-display');
 
   // 3. 获取文章 ID
   const params = new URLSearchParams(window.location.search);
@@ -50,7 +47,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.querySelector('.article-header h1').textContent = articleMeta.title;
     document.querySelector('.article-header .sub-info').textContent = 
       `分类：${articleMeta.category}  |  摘要：${articleMeta.excerpt}`;
-    document.querySelector('.article-body').innerHTML = htmlContent;
+    const bodyEl = document.querySelector('.article-body');
+    bodyEl.innerHTML = htmlContent;
+
+    // 生成右侧目录
+    buildToc(bodyEl);
 
     // 重试机制：等待 KaTeX auto-render 加载
     let retries = 0;
@@ -83,3 +84,62 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.querySelector('.article-body').innerHTML = `<p>加载文章失败：${err.message}</p>`;
   }
 });
+
+// 生成右侧目录：对正文中的 h1/h2/h3 建立索引
+function buildToc(container) {
+  const tocEl = document.getElementById('toc');
+  const listEl = document.getElementById('toc-list');
+  if (!tocEl || !listEl || !container) return;
+
+  const headings = container.querySelectorAll('h1, h2, h3');
+  if (!headings.length) {
+    tocEl.style.display = 'none';
+    return;
+  }
+
+  const items = [];
+  headings.forEach((h) => {
+    // 为标题补 id，用于锚点定位
+    if (!h.id) {
+      const base = (h.textContent || 'section').trim().toLowerCase().replace(/\s+/g, '-');
+      let id = base;
+      let n = 2;
+      while (container.querySelector('#' + CSS.escape(id))) {
+        id = `${base}-${n++}`;
+      }
+      h.id = id;
+    }
+
+    const li = document.createElement('li');
+    li.className = `toc-item level-${h.tagName.toLowerCase()}`;
+    const a = document.createElement('a');
+    a.href = `#${h.id}`;
+    a.textContent = h.textContent;
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.getElementById(h.id);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      history.replaceState(null, '', `#${h.id}`);
+    });
+    li.appendChild(a);
+    listEl.appendChild(li);
+    items.push({ el: li, id: h.id });
+  });
+
+  tocEl.style.display = '';
+
+  // 滚动时高亮当前阅读位置
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            items.forEach((it) => it.el.classList.toggle('active', it.id === entry.target.id));
+          }
+        });
+      },
+      { rootMargin: '-15% 0px -70% 0px', threshold: 0 }
+    );
+    headings.forEach((h) => observer.observe(h));
+  }
+}

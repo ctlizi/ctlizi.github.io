@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>cat_栗子的博客 · 主页</title>
   <link rel="stylesheet" href="css/style.css" />
+  <script>
+    // 首次绘制前应用已保存的主题，避免暗色模式闪白
+    (function () {
+      try {
+        var t = localStorage.getItem('blog-theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 
@@ -12,19 +22,43 @@
     <div class="avatar"><img src="assets/avatar.png" alt="头像" /></div>
     <div class="user-name"></div>
     <div class="user-sig"></div>
-    <div class="widgets">
-      <div class="widget-item clock-widget" id="clock-display">
-        <!-- 时钟由 JS 动态渲染 -->
-      </div>
+    <!-- Live2D -->
+    <div id="live2d-container">
+      <canvas id="live2d-canvas"></canvas>
     </div>
   </aside>
 
   <main class="main-content">
     <h1 class="page-title">全部文章</h1>
+
+    <div class="filter-bar">
+      <input
+        type="search"
+        id="search-input"
+        class="search-input"
+        placeholder="搜索文章标题、摘要或标签..."
+        autocomplete="off"
+      />
+      <div class="filter-row">
+        <div class="tag-select" id="tag-select">
+          <button class="tag-select-trigger" id="tag-select-trigger" type="button">
+            <span class="tag-select-preview" id="tag-select-preview"></span>
+            <span class="tag-select-count" id="tag-select-count">0</span>
+            <span class="tag-select-caret"></span>
+          </button>
+          <div class="tag-select-menu" id="tag-select-menu"></div>
+        </div>
+        <button class="filter-clear" id="filter-clear" type="button">清空筛选</button>
+      </div>
+    </div>
+
     <div class="article-list"></div>
+
+    <nav class="pagination" id="pagination" aria-label="分页导航"></nav>
   </main>
 
   <script src="js/utils.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/live2d.js"></script>
 </body>
 </html>
