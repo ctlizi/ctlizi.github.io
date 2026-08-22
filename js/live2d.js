@@ -1,9 +1,13 @@
 // Live2D 懒加载：等页面主内容渲染完成后再异步加载依赖与模型。
 // 依赖脚本动态注入（多源备用），任一步失败都静默跳过，绝不阻塞/拖累页面。
 (function () {
-  // 模型路径（相对站点根目录）
-  const MODEL_URL =
-    'adv_live2d_mutsumi_007_school_winter_hs/adv_live2d_mutsumi_007_school_winter_hs.model3.json';
+  // 模型加载候选地址（依次尝试）：
+  // 1) jsDelivr 的 GitHub 代理 CDN —— 国内访问通常比 github.io 快很多
+  // 2) 本地相对路径 —— 兜底，CDN 不可用时仍能显示
+  const MODEL_URLS = [
+    'https://cdn.jsdelivr.net/gh/ctlizi/ctlizi.github.io@main/adv_live2d_mutsumi_007_school_winter_hs/adv_live2d_mutsumi_007_school_winter_hs.model3.json',
+    'adv_live2d_mutsumi_007_school_winter_hs/adv_live2d_mutsumi_007_school_winter_hs.model3.json'
+  ];
 
   // 依赖脚本多源列表（依次尝试）
   const CDN = {
@@ -63,7 +67,18 @@
       antialias: true
     });
 
-    const model = await PIXI.live2d.Live2DModel.from(MODEL_URL, { autoInteract: true });
+    // 依次尝试候选地址加载模型，失败自动切换下一个（jsDelivr → 本地兜底）
+    let model = null;
+    let lastErr = null;
+    for (const url of MODEL_URLS) {
+      try {
+        model = await PIXI.live2d.Live2DModel.from(url, { autoInteract: true });
+        break;
+      } catch (e) {
+        lastErr = e;
+      }
+    }
+    if (!model) throw lastErr || new Error('模型加载失败');
     app.stage.addChild(model);
 
     // 锚定在容器底部居中
