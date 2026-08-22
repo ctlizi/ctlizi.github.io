@@ -1,11 +1,9 @@
 // Live2D 懒加载：等页面主内容渲染完成后再异步加载依赖与模型。
 // 依赖脚本动态注入（多源备用），任一步失败都静默跳过，绝不阻塞/拖累页面。
 (function () {
-  // 模型加载候选地址（依次尝试）：
-  // 1) Statically 的 Gitee 代理 CDN —— 从 Gitee 仓库 cat_lizi/mutsumi-live2d 加载，国内 CDN 加速
-  // 2) 本地相对路径 —— 兜底，CDN 不可用时从站点本地加载
+  // 模型地址：直接从站点本地加载。
+  // （曾尝试 Statically Gitee CDN，但在部分网络下连接超时反而拖慢，故移除，改为本地。）
   const MODEL_URLS = [
-    'https://cdn.statically.io/gitee/cat_lizi/mutsumi-live2d/master/adv_live2d_mutsumi_007_school_winter_hs.model3.json',
     'adv_live2d_mutsumi_007_school_winter_hs/adv_live2d_mutsumi_007_school_winter_hs.model3.json'
   ];
 
