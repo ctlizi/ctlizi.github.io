@@ -5,7 +5,7 @@
   // 1) Statically 的 Gitee 代理 CDN —— 从 Gitee 仓库 cat_lizi/mutsumi-live2d 加载，国内 CDN 加速
   // 2) 本地相对路径 —— 兜底，CDN 不可用时从站点本地加载
   const MODEL_URLS = [
-    'https://cdn.statically.io/gitee/cat_lizi/mutsumi-live2d/master/adv_live2d_mutsumi_007_school_winter_hs/adv_live2d_mutsumi_007_school_winter_hs.model3.json',
+    'https://cdn.statically.io/gitee/cat_lizi/mutsumi-live2d/master/adv_live2d_mutsumi_007_school_winter_hs.model3.json',
     'adv_live2d_mutsumi_007_school_winter_hs/adv_live2d_mutsumi_007_school_winter_hs.model3.json'
   ];
 
