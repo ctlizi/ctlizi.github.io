@@ -2,10 +2,10 @@
 // 依赖脚本动态注入（多源备用），任一步失败都静默跳过，绝不阻塞/拖累页面。
 (function () {
   // 模型加载候选地址（依次尝试）：
-  // 1) jsDelivr 的 GitHub 代理 CDN —— 国内访问通常比 github.io 快很多
-  // 2) 本地相对路径 —— 兜底，CDN 不可用时仍能显示
+  // 1) Statically 的 Gitee 代理 CDN —— 从 Gitee 仓库 cat_lizi/mutsumi-live2d 加载，国内 CDN 加速
+  // 2) 本地相对路径 —— 兜底，CDN 不可用时从站点本地加载
   const MODEL_URLS = [
-    'https://cdn.jsdelivr.net/gh/ctlizi/ctlizi.github.io@main/adv_live2d_mutsumi_007_school_winter_hs/adv_live2d_mutsumi_007_school_winter_hs.model3.json',
+    'https://cdn.statically.io/gitee/cat_lizi/mutsumi-live2d/master/adv_live2d_mutsumi_007_school_winter_hs/adv_live2d_mutsumi_007_school_winter_hs.model3.json',
     'adv_live2d_mutsumi_007_school_winter_hs/adv_live2d_mutsumi_007_school_winter_hs.model3.json'
   ];
 
