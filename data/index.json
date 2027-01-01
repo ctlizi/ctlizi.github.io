@@ -1,5 +1,13 @@
 [
   {
+    "id": 6,
+    "title": "Chord Plus",
+    "category": "题解",
+    "excerpt": "Chord Plus 题目解析",
+    "filename": "Chord Plus.md",
+    "tags": ["数论", "数学", "中国剩余定理 CRT", "扩展欧几里得算法 EXGCD"]
+  },
+  {
     "id": 5,
     "title": "P17176 「MSOI R1」莫追",
     "category": "题解",
