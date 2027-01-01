@@ -40,8 +40,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     });
 
-    // 渲染 Markdown
-    const htmlContent = md.render(mdText);
+    // 保护数学公式：先抽取公式再渲染 Markdown，避免 \ 转义、空行分段破坏公式
+    const protectedMd = protectMath(mdText);
+    const htmlContent = restoreMath(md.render(protectedMd.text), protectedMd.store);
 
     // 填充页面
     document.querySelector('.article-header h1').textContent = articleMeta.title;
@@ -84,6 +85,112 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.querySelector('.article-body').innerHTML = `<p>加载文章失败：${err.message}</p>`;
   }
 });
+
+// 抽取数学公式（$$...$$ 与 $...$），跳过代码块/行内代码，
+// 避免被 Markdown 的 \ 转义与空行分段破坏公式语法
+function protectMath(src) {
+  // 统一换行符，避免 CRLF 的 \r 干扰代码块结束判断
+  src = src.replace(/\r\n?/g, '\n');
+  const store = [];
+  let out = '';
+  let i = 0;
+  const n = src.length;
+
+  while (i < n) {
+    // 行首：围栏代码块 ``` 或 ~~~
+    if (i === 0 || src[i - 1] === '\n') {
+      const fenceMatch = /^( {0,3})(`{3,}|~{3,})/.exec(src.slice(i));
+      if (fenceMatch) {
+        const fenceChar = fenceMatch[2][0];
+        const fenceLen = fenceMatch[2].length;
+        let pos = src.indexOf('\n', i + fenceMatch[0].length);
+        if (pos === -1) {
+          out += src.slice(i);
+          break;
+        }
+        pos += 1;
+        let closeEnd = -1;
+        const closeRe = new RegExp(
+          '^ {0,3}' + (fenceChar === '`' ? '`' : '~') + '{' + fenceLen + ',}[ \\t]*$'
+        );
+        while (pos <= n) {
+          const lineEnd = src.indexOf('\n', pos);
+          const line = src.slice(pos, lineEnd === -1 ? n : lineEnd);
+          if (closeRe.test(line)) {
+            closeEnd = lineEnd === -1 ? n : lineEnd + 1;
+            break;
+          }
+          if (lineEnd === -1) break;
+          pos = lineEnd + 1;
+        }
+        if (closeEnd === -1) {
+          out += src.slice(i);
+          break;
+        }
+        out += src.slice(i, closeEnd);
+        i = closeEnd;
+        continue;
+      }
+    }
+
+    // 行内代码 `...`
+    if (src[i] === '`') {
+      const run = /^`+/.exec(src.slice(i))[0];
+      const close = src.indexOf(run, i + run.length);
+      if (close !== -1) {
+        out += src.slice(i, close + run.length);
+        i = close + run.length;
+        continue;
+      }
+    }
+
+    // 块级公式 $$...$$（可跨行、可含空行）
+    if (src.startsWith('$$', i)) {
+      const end = src.indexOf('$$', i + 2);
+      if (end !== -1) {
+        const token = `@@MATH${store.length}@@`;
+        store.push(src.slice(i, end + 2));
+        out += token;
+        i = end + 2;
+        continue;
+      }
+    }
+
+    // 行内公式 $...$（不跨行、忽略转义的 \$）
+    if (src[i] === '$' && src[i + 1] !== '$' && src[i - 1] !== '\\') {
+      let j = i + 1;
+      let found = -1;
+      while (j < n) {
+        if (src[j] === '\\') { j += 2; continue; }
+        if (src[j] === '\n') break;
+        if (src[j] === '$') { found = j; break; }
+        j++;
+      }
+      if (found !== -1 && found > i + 1) {
+        const token = `@@MATH${store.length}@@`;
+        store.push(src.slice(i, found + 1));
+        out += token;
+        i = found + 1;
+        continue;
+      }
+    }
+
+    out += src[i];
+    i++;
+  }
+
+  return { text: out, store };
+}
+
+// 还原被保护的公式（HTML 转义后放回，交给 KaTeX auto-render 渲染）
+function restoreMath(html, store) {
+  const escapeHtml = (s) =>
+    s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return html.replace(/@@MATH(\d+)@@/g, (m, idx) => {
+    const raw = store[Number(idx)];
+    return raw === undefined ? m : escapeHtml(raw);
+  });
+}
 
 // 生成右侧目录：对正文中的 h1/h2/h3 建立索引
 function buildToc(container) {
